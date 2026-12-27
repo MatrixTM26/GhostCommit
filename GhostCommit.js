@@ -27,7 +27,7 @@ const Color = {
 
 const Paint = (Clr, Text) => `${Clr}${Text}${Color.Reset}`;
 
-const Git = Args => {
+const Git = (Args) => {
     const Result = spawnSync("git", Args, {
         cwd: Dirname,
         encoding: "utf8",
@@ -39,18 +39,16 @@ const Git = Args => {
     return Result.stdout.trim();
 };
 
-const Pad = Number_ => String(Number_).padStart(2, "0");
+const Pad = (Number_) => String(Number_).padStart(2, "0");
 
-const FormatDate = DateObject =>
-    `${DateObject.getFullYear()}-${Pad(DateObject.getMonth() + 1)}-${Pad(DateObject.getDate())}` +
-    `T${Pad(DateObject.getHours())}:${Pad(DateObject.getMinutes())}:${Pad(DateObject.getSeconds())}+07:00`;
+const FormatDate = (DateObject) => `${DateObject.getFullYear()}-${Pad(DateObject.getMonth() + 1)}-${Pad(DateObject.getDate())}` + `T${Pad(DateObject.getHours())}:${Pad(DateObject.getMinutes())}:${Pad(DateObject.getSeconds())}+07:00`;
 
 const GenerateRandomDate = (StartDate, EndDate) => {
     const RandomTime = StartDate.getTime() + Math.floor(Math.random() * (EndDate.getTime() - StartDate.getTime()));
     return FormatDate(new Date(RandomTime));
 };
 
-const GenerateRandomTimeOnDate = TargetDate => {
+const GenerateRandomTimeOnDate = (TargetDate) => {
     const Start = new Date(TargetDate);
     Start.setHours(0, 0, 0, 0);
     const End = new Date(TargetDate);
@@ -58,7 +56,7 @@ const GenerateRandomTimeOnDate = TargetDate => {
     return FormatDate(new Date(Start.getTime() + Math.floor(Math.random() * (End.getTime() - Start.getTime()))));
 };
 
-const ParseSpecificDate = Input => {
+const ParseSpecificDate = (Input) => {
     const Pattern = /^(\d{4})-(\d{2})-(\d{2})$/;
     const Match = Input.match(Pattern);
     if (!Match) return null;
@@ -71,11 +69,7 @@ const ParseSpecificDate = Input => {
     if (Day < 1 || Day > 31) return null;
 
     const Parsed = new Date(Year, Month - 1, Day);
-    if (
-        Parsed.getFullYear() !== Year ||
-        Parsed.getMonth() !== Month - 1 ||
-        Parsed.getDate() !== Day
-    ) return null;
+    if (Parsed.getFullYear() !== Year || Parsed.getMonth() !== Month - 1 || Parsed.getDate() !== Day) return null;
 
     const Now = new Date();
     Now.setHours(23, 59, 59, 999);
@@ -95,20 +89,9 @@ const ProgressBar = (Current, Total, Width = 40) => {
 
 const MakeCommit = (Index, DateGenerator) => {
     const CommitDate = DateGenerator();
-    writeFileSync(
-        path.resolve(Dirname, Config.DataFile),
-        JSON.stringify({ CommitDate, Index }, null, 2),
-        "utf8"
-    );
+    writeFileSync(path.resolve(Dirname, Config.DataFile), JSON.stringify({ CommitDate, Index }, null, 2), "utf8");
     Git(["add", Config.DataFile]);
-    Git([
-        "commit",
-        "--allow-empty-message",
-        "-m",
-        CommitDate,
-        `--date=${CommitDate}`,
-        "--no-verify"
-    ]);
+    Git(["commit", "--allow-empty-message", "-m", CommitDate, `--date=${CommitDate}`, "--no-verify"]);
 };
 
 const MakeCommitWithRetry = (Index, DateGenerator) => {
@@ -118,9 +101,7 @@ const MakeCommitWithRetry = (Index, DateGenerator) => {
             return;
         } catch (Error_) {
             if (Attempt === Config.RetryAttempts) {
-                process.stderr.write(
-                    `\n  ${Paint(Color.Red, "FAIL")} commit #${Index + 1} after ${Config.RetryAttempts}x: ${Error_.message}\n`
-                );
+                process.stderr.write(`\n  ${Paint(Color.Red, "FAIL")} commit #${Index + 1} after ${Config.RetryAttempts}x: ${Error_.message}\n`);
                 throw Error_;
             }
         }
@@ -131,9 +112,7 @@ const RunCommits = (DateGenerator, Total) => {
     try {
         Git(["rev-parse", "--is-inside-work-tree"]);
     } catch {
-        process.stderr.write(
-            `  ${Paint(Color.Red, "Not a git repository.")} Run 'git init' first.\n`
-        );
+        process.stderr.write(`  ${Paint(Color.Red, "Not a git repository.")} Run 'git init' first.\n`);
         process.exit(1);
     }
 
@@ -180,8 +159,8 @@ const RunCommits = (DateGenerator, Total) => {
 };
 
 const AskQuestion = (ReadlineInterface, Question) =>
-    new Promise(Resolve => {
-        ReadlineInterface.question(Question, Answer => Resolve(Answer.trim()));
+    new Promise((Resolve) => {
+        ReadlineInterface.question(Question, (Answer) => Resolve(Answer.trim()));
     });
 
 const AskPositiveInt = async (ReadlineInterface, Question, Fallback) => {
@@ -195,25 +174,15 @@ const AskDateInput = async (ReadlineInterface, Question) => {
         const RawInput = await AskQuestion(ReadlineInterface, Question);
         const Parsed = ParseSpecificDate(RawInput);
         if (Parsed) return Parsed;
-        process.stdout.write(
-            `  ${Paint(Color.Red, "Invalid date.")} Use format YYYY-MM-DD and must not be in the future.\n`
-        );
+        process.stdout.write(`  ${Paint(Color.Red, "Invalid date.")} Use format YYYY-MM-DD and must not be in the future.\n`);
     }
 };
 
-const Banner = [
-    `      ________  ___ ___ ________    ____________________    `,
-    `     /  _____/ /   |   \\\\_____  \\  /   _____/\\__    ___/    `,
-    `    /   \\  ___/    ~    \\/   |   \\ \\_____  \\   |    |       `,
-    `    \\    \\_\\  \\    Y    /    |    \\/        \\  |    |       `,
-    `     \\______  /\\___|_  /\\_______  /_______  /  |____|       `,
-    `            \\/       \\/         \\/        \\/                `,
-    `                          COMMIT                            `
-];
+const Banner = [`      ________  ___ ___ ________    ____________________    `, `     /  _____/ /   |   \\\\_____  \\  /   _____/\\__    ___/    `, `    /   \\  ___/    ~    \\/   |   \\ \\_____  \\   |    |       `, `    \\    \\_\\  \\    Y    /    |    \\/        \\  |    |       `, `     \\______  /\\___|_  /\\_______  /_______  /  |____|       `, `            \\/       \\/         \\/        \\/                `, `                          COMMIT                            `];
 
 const PrintHeader = () => {
     process.stdout.write("\n");
-    Banner.forEach(Line => process.stdout.write(Paint(Color.Cyan, Line) + "\n"));
+    Banner.forEach((Line) => process.stdout.write(Paint(Color.Cyan, Line) + "\n"));
     process.stdout.write(`\n  ${Paint(Color.Dim, "Author   :  @MatrixTM26")}`);
     process.stdout.write(`\n  ${Paint(Color.Dim, "Version  :  3.0")}\n\n`);
 };
@@ -230,7 +199,7 @@ const PrintMenu = () => {
 const ReadlineInterface = createInterface({ input: process.stdin, output: process.stdout });
 
 const PromptInput = `  ${Paint(Color.Dim, "::")} ${Paint(Color.Cyan, "Option")} ${Paint(Color.Yellow, ">")} `;
-const PromptCount = Label => `  ${Paint(Color.Dim, "~")}${Paint(Color.Cyan, `[${Label}]`)} ${Paint(Color.Yellow, ">")} `;
+const PromptCount = (Label) => `  ${Paint(Color.Dim, "~")}${Paint(Color.Cyan, `[${Label}]`)} ${Paint(Color.Yellow, ">")} `;
 
 const HandleYears = async () => {
     const Years = await AskPositiveInt(ReadlineInterface, PromptCount("Years Count"), 1);
@@ -273,10 +242,7 @@ const HandleDay = async () => {
 };
 
 const HandleSpecificDate = async () => {
-    const TargetDate = await AskDateInput(
-        ReadlineInterface,
-        `  ${Paint(Color.Dim, "~")}${Paint(Color.Cyan, "[Date YYYY-MM-DD]")} ${Paint(Color.Yellow, ">")} `
-    );
+    const TargetDate = await AskDateInput(ReadlineInterface, `  ${Paint(Color.Dim, "~")}${Paint(Color.Cyan, "[Date YYYY-MM-DD]")} ${Paint(Color.Yellow, ">")} `);
     const Total = await AskPositiveInt(ReadlineInterface, PromptCount("Commit Count"), Config.TotalCommits);
     const DateLabel = `${TargetDate.getFullYear()}-${Pad(TargetDate.getMonth() + 1)}-${Pad(TargetDate.getDate())}`;
     process.stdout.write(`\n  ${Paint(Color.Green, "Mode:")} Specific Date ${Paint(Color.Dim, `(${DateLabel}, ${Total} commits)`)}\n`);
@@ -284,11 +250,11 @@ const HandleSpecificDate = async () => {
 };
 
 const MenuHandlers = {
-    "1": HandleYears,
-    "2": HandleMonth,
-    "3": HandleWeek,
-    "4": HandleDay,
-    "5": HandleSpecificDate
+    1: HandleYears,
+    2: HandleMonth,
+    3: HandleWeek,
+    4: HandleDay,
+    5: HandleSpecificDate
 };
 
 const Prompt = async () => {
