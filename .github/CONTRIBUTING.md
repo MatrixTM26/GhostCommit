@@ -21,7 +21,7 @@ Do not disclose suspected vulnerabilities in public issues or pull requests. Fol
 
 ## Contact
 
-For general contribution questions, contact the maintainers at [COSTACT](mailto:anonymous.matrixtm26.dev@gmail.com).
+For general contribution questions, contact the maintainers at [CONTACT](mailto:anonymous.matrixtm26.dev@gmail.com).
 
     &copy; 2023-2026 MatrixTM26
 </p>
