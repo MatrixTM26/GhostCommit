@@ -1,25 +1,25 @@
-<h2 align="center">&target; Code of Conduct &target;</h2>
+# Code of Conduct
 
-## Our Goal
+## Our Commitment
 
-#### The GhostCommit project provides a professional, technical environment for contributors. We prioritize technical excellence and respectful collaboration.
+We are committed to providing a respectful, inclusive, and constructive environment for everyone participating in this project.
 
-## Standards
+## Expected Behavior
 
-### Contributors are expected to:
+- Treat others with respect and communicate constructively.
+- Accept good-faith feedback and focus discussion on the project.
+- Respect privacy and do not publish personal or sensitive information.
 
-- Be respectful and professional in all communications.
-- Focus on the technical merits of the project.
-- Gracefully accept constructive criticism.
+## Unacceptable Behavior
 
-Unacceptable behavior includes:
+Harassment, discrimination, threats, personal attacks, doxxing, and disruptive or abusive conduct are not acceptable.
 
-- Harassment, personal attacks, or doxxing.
-- Any behavior that disrupts the technical progress of the project.
+## Enforcement
 
-### Enforcement
+Project maintainers may edit or remove content that violates this code and may limit participation when necessary. Decisions will be made with the safety of participants and the health of the project in mind.
 
-> [!IMPORTANT]
-> The project maintainers have sole authority to moderate discussions and contributions. Decisions are made at the maintainers' discretion to ensure the project remains a focused and productive environment. Reports can be sent to `anonymous999tom7@gmail.com`.
+## Reporting
+
+Report a conduct concern privately to the maintainers at [COSTACT](mailto:anonymous.matrixtm26.dev@gmail.com). Include enough context to assess the concern; reports will be handled as confidentially as practical.
 
 <p align="center">&copy; 2023-2026 MatrixTM26</p>

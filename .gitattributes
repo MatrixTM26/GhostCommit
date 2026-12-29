@@ -1,0 +1,340 @@
+# Default Behavior
+# Auto-detect text files and normalize line endings to LF in the repository.
+* text=auto
+
+# JVM & Build Ecosystem
+*.java text eol=lf diff=java
+*.kt text eol=lf
+*.kts text eol=lf
+*.groovy text eol=lf
+*.scala text eol=lf
+*.clj text eol=lf
+*.cljs text eol=lf
+*.cljc text eol=lf
+*.edn text eol=lf
+*.fxml text eol=lf
+*.jsp text eol=lf
+*.jspx text eol=lf
+*.gradle text eol=lf
+*.properties text eol=lf
+*.mf text eol=lf
+gradlew text eol=lf
+mvnw text eol=lf
+*.jar binary
+*.war binary
+*.ear binary
+*.class binary
+*.jmod binary
+
+# Systems Languages (C / C++ / C# / Rust / Go / Zig / Assembly / GPU)
+*.c text eol=lf diff=cpp
+*.h text eol=lf diff=cpp
+*.cc text eol=lf diff=cpp
+*.cpp text eol=lf diff=cpp
+*.cxx text eol=lf diff=cpp
+*.hh text eol=lf diff=cpp
+*.hpp text eol=lf diff=cpp
+*.hxx text eol=lf diff=cpp
+*.inl text eol=lf diff=cpp
+*.tpp text eol=lf diff=cpp
+*.cs text eol=lf diff=csharp
+*.csx text eol=lf diff=csharp
+*.fs text eol=lf
+*.fsx text eol=lf
+*.fsi text eol=lf
+*.vb text eol=lf
+*.csproj text eol=lf
+*.fsproj text eol=lf
+*.vcxproj text eol=lf
+*.sln text eol=crlf
+*.rs text eol=lf diff=rust
+*.go text eol=lf diff=golang
+*.zig text eol=lf
+*.nim text eol=lf
+*.nims text eol=lf
+*.d text eol=lf
+*.v text eol=lf
+*.vala text eol=lf
+*.swift text eol=lf
+*.m text eol=lf diff=objc
+*.mm text eol=lf diff=objcpp
+*.asm text eol=lf
+*.nasm text eol=lf
+*.s text eol=lf
+*.S text eol=lf
+*.ld text eol=lf
+*.lds text eol=lf
+*.def text eol=lf
+*.cu text eol=lf diff=cpp
+*.cuh text eol=lf diff=cpp
+*.cl text eol=lf
+*.glsl text eol=lf
+*.hlsl text eol=lf
+*.wgsl text eol=lf
+*.cmake text eol=lf
+CMakeLists.txt text eol=lf
+Makefile text eol=lf
+*.mk text eol=lf
+*.meson text eol=lf
+meson.build text eol=lf
+Cargo.toml text eol=lf
+Cargo.lock text eol=lf
+go.mod text eol=lf
+go.sum text eol=lf
+
+# Backend & Functional Languages
+*.py text eol=lf diff=python
+*.pyi text eol=lf diff=python
+*.pyw text eol=lf diff=python
+*.pyx text eol=lf diff=python
+*.php text eol=lf diff=php
+*.phtml text eol=lf diff=php
+*.blade.php text eol=lf diff=html
+*.rb text eol=lf diff=ruby
+*.erb text eol=lf diff=html
+*.gemspec text eol=lf diff=ruby
+*.rake text eol=lf diff=ruby
+Rakefile text eol=lf diff=ruby
+Gemfile text eol=lf diff=ruby
+*.pl text eol=lf diff=perl
+*.pm text eol=lf diff=perl
+*.lua text eol=lf
+*.ex text eol=lf diff=elixir
+*.exs text eol=lf diff=elixir
+*.eex text eol=lf diff=html
+*.heex text eol=lf diff=html
+*.erl text eol=lf
+*.hrl text eol=lf
+*.hs text eol=lf
+*.lhs text eol=lf
+*.dart text eol=lf
+*.jl text eol=lf
+*.r text eol=lf
+*.R text eol=lf
+*.f90 text eol=lf
+*.f95 text eol=lf
+
+# Web Frontend, Frameworks & Templates
+*.html text eol=lf diff=html
+*.htm text eol=lf diff=html
+*.xhtml text eol=lf diff=html
+*.css text eol=lf diff=css
+*.scss text eol=lf diff=css
+*.sass text eol=lf diff=css
+*.less text eol=lf diff=css
+*.styl text eol=lf diff=css
+*.postcss text eol=lf diff=css
+*.js text eol=lf
+*.mjs text eol=lf
+*.cjs text eol=lf
+*.ts text eol=lf
+*.mts text eol=lf
+*.cts text eol=lf
+*.d.ts text eol=lf
+*.jsx text eol=lf
+*.tsx text eol=lf
+*.vue text eol=lf diff=html
+*.svelte text eol=lf diff=html
+*.astro text eol=lf diff=html
+*.mdx text eol=lf diff=markdown
+*.ejs text eol=lf diff=html
+*.hbs text eol=lf diff=html
+*.handlebars text eol=lf diff=html
+*.mustache text eol=lf diff=html
+*.pug text eol=lf
+*.jade text eol=lf
+*.njk text eol=lf diff=html
+*.twig text eol=lf diff=html
+*.liquid text eol=lf diff=html
+*.jinja text eol=lf diff=html
+*.jinja2 text eol=lf diff=html
+*.j2 text eol=lf diff=html
+*.cshtml text eol=lf diff=html
+*.razor text eol=lf diff=html
+*.asp text eol=lf diff=html
+*.aspx text eol=lf diff=html
+*.map text eol=lf -diff
+*.wasm binary
+*.lock text eol=lf -diff
+package-lock.json text eol=lf -diff
+pnpm-lock.yaml text eol=lf -diff
+yarn.lock text eol=lf -diff
+
+# Scripting & Automation
+# Unix / POSIX Shell (must stay LF)
+*.sh text eol=lf diff=bash
+*.bash text eol=lf diff=bash
+*.zsh text eol=lf
+*.fish text eol=lf
+*.ksh text eol=lf
+*.awk text eol=lf
+*.sed text eol=lf
+
+# Windows Scripts (must stay CRLF)
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+*.psm1 text eol=crlf
+*.psd1 text eol=crlf
+*.vbs text eol=crlf
+*.reg text eol=crlf
+*.nsi text eol=crlf
+
+# Networking, Protocols & System Administration
+*.proto text eol=lf
+*.thrift text eol=lf
+*.idl text eol=lf
+*.avsc text eol=lf
+*.graphql text eol=lf
+*.gql text eol=lf
+*.yang text eol=lf
+*.mib text eol=lf
+*.asn text eol=lf
+*.asn1 text eol=lf
+*.service text eol=lf
+*.socket text eol=lf
+*.timer text eol=lf
+*.target text eol=lf
+*.mount text eol=lf
+*.rules text eol=lf
+*.nft text eol=lf
+*.iptables text eol=lf
+*.nginx text eol=lf
+*.htaccess text eol=lf
+*.zone text eol=lf
+*.hosts text eol=lf
+*.pcap binary
+*.pcapng binary
+*.cap binary
+
+# Configuration, Serialization & Infrastructure
+*.xml text eol=lf
+*.xsd text eol=lf
+*.xsl text eol=lf
+*.xslt text eol=lf
+*.svg text eol=lf
+*.json text eol=lf
+*.jsonc text eol=lf
+*.json5 text eol=lf
+*.jsonl text eol=lf
+*.ndjson text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+*.toml text eol=lf
+*.ini text eol=lf
+*.cfg text eol=lf
+*.conf text eol=lf
+*.env text eol=lf -diff
+*.env.* text eol=lf -diff
+*.sql text eol=lf
+*.tf text eol=lf
+*.tfvars text eol=lf
+*.hcl text eol=lf
+*.nix text eol=lf
+Dockerfile text eol=lf
+*.dockerfile text eol=lf
+Containerfile text eol=lf
+docker-compose*.yml text eol=lf
+docker-compose*.yaml text eol=lf
+.gitignore text eol=lf
+.gitattributes text eol=lf
+.editorconfig text eol=lf
+.npmrc text eol=lf
+.nvmrc text eol=lf
+.browserslistrc text eol=lf
+
+# Documentation & Plain Text
+*.txt text eol=lf
+*.md text eol=lf diff=markdown
+*.markdown text eol=lf diff=markdown
+*.rst text eol=lf
+*.adoc text eol=lf
+*.tex text eol=lf
+*.csv text eol=lf
+*.tsv text eol=lf
+LICENSE text eol=lf
+NOTICE text eol=lf
+README text eol=lf
+
+# Certificates, Keys & Security Artifacts
+*.pem text eol=lf -diff
+*.crt binary
+*.cer binary
+*.cert binary
+*.csr text eol=lf -diff
+*.key text eol=lf -diff
+*.pub text eol=lf
+*.der binary
+*.pfx binary
+*.p12 binary
+*.jks binary
+*.keystore binary
+*.truststore binary
+
+# Binaries, Executables, Libraries & Firmware
+*.bin binary
+*.exe binary
+*.dll binary
+*.so binary
+*.so.* binary
+*.dylib binary
+*.a binary
+*.lib binary
+*.o binary
+*.obj binary
+*.elf binary
+*.sys binary
+*.pdb binary
+*.msi binary
+*.deb binary
+*.rpm binary
+*.apk binary
+*.img binary
+*.iso binary
+
+# Archives & Databases
+*.zip binary
+*.tar binary
+*.gz binary
+*.tgz binary
+*.bz2 binary
+*.xz binary
+*.7z binary
+*.rar binary
+*.zst binary
+*.db binary
+*.sqlite binary
+*.sqlite3 binary
+
+# Media, Fonts & Documents
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.avif binary
+*.ico binary
+*.icns binary
+*.bmp binary
+*.tiff binary
+*.mp3 binary
+*.wav binary
+*.ogg binary
+*.mp4 binary
+*.mov binary
+*.avi binary
+*.webm binary
+*.ttf binary
+*.otf binary
+*.woff binary
+*.woff2 binary
+*.eot binary
+*.pdf binary
+*.docx binary
+*.xlsx binary
+*.pptx binary
+
+# Export Exclusions
+.gitattributes export-ignore
+.gitignore export-ignore
+.github export-ignore
